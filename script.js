@@ -104,25 +104,41 @@ document.addEventListener("click", e => {
 
 window.addEventListener("pageshow", () => document.body.classList.remove("leaving"));
 
-// 5. Contact form (only exists on pages with the form): sends the data to contact.php
+// 5. Send inquiry through WhatsApp
+
 const form = document.getElementById("contact-form");
-const note = document.getElementById("form-msg");
 
 if (form) {
-  form.addEventListener("submit", async e => {
+  form.addEventListener("submit", function (e) {
     e.preventDefault();
-    note.textContent = "Sending...";
-    try {
-      const res = await fetch(form.action, { method: "POST", body: new FormData(form) });
-      const data = await res.json();
-      if (!data.ok) throw new Error("failed");
-      note.textContent = "Thank you. We will contact you soon.";
-      form.reset();
-    } catch (err) {
-      note.textContent = "Sorry, your message was not sent. Please call us on 0788 559 143.";
+
+    const formData = new FormData(form);
+
+    const name = formData.get("name");
+    const phone = formData.get("phone");
+    const area = formData.get("area");
+    const message = formData.get("message");
+
+    const whatsappNumber = "250788559143";
+
+    let text = "Hello Oasis Law Chambers,\n\n";
+    text += "I would like to make a legal inquiry.\n\n";
+    text += "Name: " + name + "\n";
+    text += "Phone number: " + phone + "\n";
+
+    if (area) {
+      text += "Area of law: " + area + "\n";
     }
+
+    text += "Message: " + message;
+
+    const whatsappURL =
+      "https://wa.me/" + whatsappNumber +
+      "?text=" + encodeURIComponent(text);
+
+    window.open(whatsappURL, "_blank", "noopener,noreferrer");
   });
-} 
+}
 // 6. Statistics: numbers count up when they scroll into view
 const counters = document.querySelectorAll(".num");
 
