@@ -1365,20 +1365,20 @@ select:focus {
 .contact-banner::before {
   animation: none;
   background-image:
-    linear-gradient(rgba(10, 31, 60, 0.88), rgba(10, 31, 60, 0.88)),
+    linear-gradient(rgba(16, 36, 58, 0.62), rgba(16, 36, 58, 0.62)),
     url("images/about-bg.jpg");
   transform: none;
 }
 
 .practice-banner::before {
   background-image:
-    linear-gradient(rgba(10, 31, 60, 0.88), rgba(10, 31, 60, 0.88)),
+    linear-gradient(rgba(16, 36, 58, 0.62), rgba(16, 36, 58, 0.62)),
     url("images/practice-bg.jpg");
 }
 
 .contact-banner::before {
   background-image:
-    linear-gradient(rgba(10, 31, 60, 0.88), rgba(10, 31, 60, 0.88)),
+    linear-gradient(rgba(16, 36, 58, 0.62), rgba(16, 36, 58, 0.62)),
     url("images/contact-bg.jpg");
 }
 
@@ -1435,14 +1435,6 @@ select:focus {
 
 .fgrid > div:last-child p {
   padding-left: 0;
-}
-
-.about-banner::before,
-.practice-banner::before,
-.contact-banner::before {
-  background: #10243a;
-  animation: none;
-  transform: none;
 }
 
 /* Restrained glass and neumorphic finish: crisp edges with barely-there depth. */
